@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - CyberShield</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <style>
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .dashboard-header h1 {
+            color: #1a1a2e;
+        }
+        .logout-btn {
+            background: #e74c3c;
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .logout-btn:hover {
+            background: #c0392b;
+        }
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .dashboard-card {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .dashboard-card h2 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #1a1a2e;
+        }
+        .stat-label {
+            color: #666;
+            margin-top: 0.5rem;
+        }
+        .content-section {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        .content-section h2 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+        }
+        .article-list {
+            list-style: none;
+            padding: 0;
+        }
+        .article-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        .article-item:last-child {
+            border-bottom: none;
+        }
+        .article-item h3 {
+            color: #333;
+            margin: 0;
+        }
+        .article-item .article-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        .btn-edit {
+            background: #3498db;
+            color: #fff;
+        }
+        .btn-edit:hover {
+            background: #2980b9;
+        }
+        .btn-delete {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .btn-delete:hover {
+            background: #c0392b;
+        }
+        .btn-add {
+            background: #27ae60;
+            color: #fff;
+        }
+        .btn-add:hover {
+            background: #219150;
+        }
+        .add-article-form {
+            display: none;
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8f9fa;
+            border-radius: 4px;
+        }
+        .add-article-form.active {
+            display: block;
+        }
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">CyberShield Admin</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">View Site</a></li>
+                <li><button class="logout-btn" id="logoutBtn">Logout</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="dashboard-header">
+            <h1>Admin Dashboard</h1>
+            <p>Welcome, <span id="adminUsername">Admin</span></p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h2>Total Articles</h2>
+                <div class="stat-number" id="totalArticles">4</div>
+                <div class="stat-label">Published articles</div>
+            </div>
+            <div class="dashboard-card">
+                <h2>Total Views</h2>
+                <div class="stat-number">1,234</div>
+                <div class="stat-label">Page views this month</div>
+            </div>
+            <div class="dashboard-card">
+                <h2>Last Updated</h2>
+                <div class="stat-number" id="lastUpdated">Today</div>
+                <div class="stat-label">Most recent article</div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2>Manage Articles</h2>
+                <button class="btn btn-add" id="addArticleBtn">+ Add New Article</button>
+            </div>
+            
+            <ul class="article-list" id="articleList">
+                <li class="article-item">
+                    <h3>How to Spot Phishing Emails</h3>
+                    <div class="article-actions">
+                        <button class="btn btn-edit">Edit</button>
+                        <button class="btn btn-delete">Delete</button>
+                    </div>
+                </li>
+                <li class="article-item">
+                    <h3>Creating Strong Passwords</h3>
+                    <div class="article-actions">
+                        <button class="btn btn-edit">Edit</button>
+                        <button class="btn btn-delete">Delete</button>
+                    </div>
+                </li>
+                <li class="article-item">
+                    <h3>Safe Browsing Practices</h3>
+                    <div class="article-actions">
+                        <button class="btn btn-edit">Edit</button>
+                        <button class="btn btn-delete">Delete</button>
+                    </div>
+                </li>
+                <li class="article-item">
+                    <h3>Authentication Methods Explained</h3>
+                    <div class="article-actions">
+                        <button class="btn btn-edit">Edit</button>
+                        <button class="btn btn-delete">Delete</button>
+                    </div>
+                </li>
+            </ul>
+
+            <div class="add-article-form" id="addArticleForm">
+                <h3>Add New Article</h3>
+                <div class="form-group">
+                    <label for="articleTitle">Title</label>
+                    <input type="text" id="articleTitle" placeholder="Article title">
+                </div>
+                <div class="form-group">
+                    <label for="articleContent">Content</label>
+                    <textarea id="articleContent" placeholder="Article content (HTML)"></textarea>
+                </div>
+                <div style="display: flex; gap: 0.5rem;">
+                    <button class="btn btn-add" id="saveArticleBtn">Save Article</button>
+                    <button class="btn" style="background: #95a5a6; color: #fff;" id="cancelArticleBtn">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section">
+            <h2>Quick Actions</h2>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button class="btn btn-edit">View Site Analytics</button>
+                <button class="btn btn-edit">Manage Comments</button>
+                <button class="btn btn-edit">SEO Settings</button>
+                <button class="btn btn-edit">Backup Site</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="../pages/privacy.html">Privacy Policy</a>
+            <a href="../pages/terms.html">Terms & Conditions</a>
+            <a href="../pages/contact.html">Contact</a>
+        </div>
+        <p>&copy; 2026 CyberShield. All rights reserved.</p>
+    </footer>
+
+    <script src="../assets/js/auth.js"></script>
+</body>
+</html>

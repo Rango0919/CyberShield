@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication Methods Explained - CyberShield</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">CyberShield</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="#">Articles</a></li>
+                <li><a href="../pages/about.html">About</a></li>
+                <li><a href="../pages/contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <article class="article-content">
+            <h1>Authentication Methods Explained: Beyond Passwords</h1>
+            <p class="article-meta">Published: January 2026 | Reading time: 15 minutes</p>
+
+            <h2>Understanding Authentication</h2>
+            <p>Authentication is the process of verifying that someone or something is who they claim to be. In the digital world, authentication is how websites and applications confirm your identity before granting access to your accounts or sensitive information.</p>
+
+            <p>While passwords have been the primary authentication method for decades, they have significant limitations. Modern authentication methods offer stronger security, better user experience, and protection against common attacks like phishing and credential theft.</p>
+
+            <h2>The Authentication Factors</h2>
+            <p>Authentication methods are categorized by what they require from you. These are called "factors of authentication":</p>
+
+            <h3>Something You Know (Knowledge)</h3>
+            <p>This is the most traditional factor and includes:</p>
+            <ul>
+                <li>Passwords and passphrases</li>
+                <li>PINs (Personal Identification Numbers)</li>
+                <li>Security questions (though these are increasingly discouraged)</li>
+                <li>Pattern locks on mobile devices</li>
+            </ul>
+            <p><strong>Pros:</strong> Familiar, easy to implement, no special hardware needed</p>
+            <p><strong>Cons:</strong> Can be forgotten, guessed, stolen, or phished</p>
+
+            <h3>Something You Have (Possession)</h3>
+            <p>This factor requires physical possession of a device:</p>
+            <ul>
+                <li>Smartphones (for SMS codes or authenticator apps)</li>
+                <li>Hardware security keys (YubiKey, Google Titan)</li>
+                <li>Smart cards</li>
+                <li>One-time password (OTP) tokens</li>
+            </ul>
+            <p><strong>Pros:</strong> Much harder to steal remotely, provides strong security</p>
+            <p><strong>Cons:</strong> Requires carrying the device, can be lost or stolen</p>
+
+            <h3>Something You Are (Inherence)</h3>
+            <p>This factor uses your unique biological characteristics:</p>
+            <ul>
+                <li>Fingerprints</li>
+                <li>Facial recognition</li>
+                <li>Voice recognition</li>
+                <li>Iris or retina scans</li>
+                <li>Behavioral biometrics (typing patterns, gait)</li>
+            </ul>
+            <p><strong>Pros:</strong> Very convenient, hard to forge, always with you</p>
+            <p><strong>Cons:</strong> Privacy concerns, can't be changed if compromised, hardware requirements</p>
+
+            <h3>Something You Are (Location/Context)</h3>
+            <p>Emerging factors that use contextual information:</p>
+            <ul>
+                <li>Geographic location</li>
+                <li>Network being used</li>
+                <li>Time of access</li>
+                <li>Device being used</li>
+            </ul>
+            <p><strong>Pros:</strong> Adds invisible security layer, can detect anomalies</p>
+            <p><strong>Cons:</strong> Can be inconvenient if legitimate patterns change</p>
+
+            <h2>Multi-Factor Authentication (MFA)</h2>
+
+            <h3>What is MFA?</h3>
+            <p>Multi-factor authentication (MFA) requires two or more different factors to verify identity. For example, combining a password (something you know) with a code from your phone (something you have).</p>
+
+            <h3>Why MFA is Critical</h3>
+            <p>MFA dramatically improves security because:</p>
+            <ul>
+                <li>Attackers need multiple pieces of information, not just your password</li>
+                <li>Even if your password is stolen, your account remains protected</li>
+                <li>It protects against phishing, credential stuffing, and many other attacks</li>
+                <li>Security experts universally recommend MFA for all important accounts</li>
+            </ul>
+
+            <h3>Types of MFA</h3>
+            <ul>
+                <li><strong>2FA (Two-Factor Authentication):</strong> Uses exactly two factors</li>
+                <li><strong>MFA (Multi-Factor Authentication):</strong> Uses two or more factors</li>
+                <li><strong>Adaptive Authentication:</strong> Adjusts requirements based on risk context</li>
+            </ul>
+
+            <h2>Modern Authentication Methods</h2>
+
+            <h3>OAuth and OpenID Connect</h3>
+
+            <h4>What is OAuth?</h4>
+            <p>OAuth (Open Authorization) is an open standard for access delegation. It allows you to grant websites or applications limited access to your information on other services without sharing your password.</p>
+
+            <h4>How OAuth Works</h4>
+            <p>When you click "Sign in with Google" or "Sign in with Facebook":</p>
+            <ol>
+                <li>The application redirects you to the OAuth provider (Google, Facebook, etc.)</li>
+                <li>You authenticate with the provider (if not already logged in)</li>
+                <li>The provider asks if you authorize the application to access your information</li>
+                <li>If you approve, the provider gives the application an access token</li>
+                <li>The application uses this token to access your information</li>
+            </ol>
+
+            <h4>Benefits of OAuth</h4>
+            <ul>
+                <li><strong>Convenience:</strong> No need to remember additional passwords</li>
+                <li><strong>Security:</strong> Your password is never shared with third-party apps</li>
+                <li><strong>Control:</strong> You can revoke access at any time</li>
+                <li><strong>Limited access:</strong> Apps only get access to what you approve</li>
+            </ul>
+
+            <h4>Security Considerations</h4>
+            <ul>
+                <li>If your OAuth account is compromised, all connected apps are at risk</li>
+                <li>You're trusting the OAuth provider's security</li>
+                <li>Some apps may request more access than necessary</li>
+                <li>Review and revoke unused app permissions regularly</li>
+            </ul>
+
+            <h3>Biometric Authentication</h3>
+
+            <h4>Fingerprint Authentication</h4>
+            <p>Fingerprint scanners are now standard on most smartphones and many laptops. They offer:</p>
+            <ul>
+                <li>Fast, convenient authentication</li>
+                <li>High accuracy rates</li>
+                <li>Difficult to forge (though not impossible with advanced techniques)</li>
+            </ul>
+
+            <h4>Facial Recognition</h4>
+            <p>Facial recognition uses cameras to analyze facial features:</p>
+            <ul>
+                <li>Very convenient (no physical contact needed)</li>
+                <li>Can work with various lighting conditions</li>
+                <li>Privacy concerns about facial data storage</li>
+                <li>Some systems can be fooled with photos or masks</li>
+            </ul>
+
+            <h4>Voice Recognition"</h4>
+            <p>Voice authentication analyzes your voice patterns:</p>
+            <ul>
+                <li>Can be used remotely (over phone)</li>
+                <li>Convenient for phone-based systems</li>
+                <li>Can be affected by illness, background noise</li>
+                <li>Quality varies by implementation</li>
+            </ul>
+
+            <h4>Biometric Security Best Practices</h4>
+            <ul>
+                <li>Biometrics are convenient but not foolproof—use them as part of MFA</li>
+                <li>Understand how your biometric data is stored and protected</li>
+                <li>Be aware that biometrics can't be changed if compromised</li>
+                <li>Keep a backup authentication method (like a password)</li>
+            </ul>
+
+            <h3>Hardware Security Keys</h3>
+
+            <h4>What are Security Keys?</h4>
+            <p>Hardware security keys are physical devices that plug into your computer or connect wirelessly. They use cryptographic protocols to prove your identity.</p>
+
+            <h4>How They Work</h4>
+            <ul>
+                <li>You insert the key or bring it near your device</li>
+                <li>The website sends a challenge to the key</li>
+                <li>The key cryptographically signs the challenge</li>
+                <li>The website verifies the signature to confirm your identity</li>
+            </ul>
+
+            <h4>Benefits</h4>
+            <ul>
+                <li><strong>Phishing-resistant:</strong> Keys won't work on fake websites</li>
+                <li><strong>No secrets to type:</strong> Nothing to steal via keyloggers</li>
+                <li><strong>Extremely secure:</strong> Considered the strongest authentication method</li>
+                <li><strong>Durable:</strong> Many are water-resistant and built to last</li>
+            </ul>
+
+            <h4>Popular Security Keys</h4>
+            <ul>
+                <li><strong>YubiKey:</strong> Widely supported, multiple form factors</li>
+                <li><strong>Google Titan:</strong> Google's security key with Bluetooth</li>
+                <li><strong>Feitian:</strong> Affordable options with good security</li>
+            </ul>
+
+            <h3>Authenticator Apps</h3>
+
+            <h4>What are Authenticator Apps?</h4>
+            <p>Authenticator apps generate time-based one-time passwords (TOTP) that change every 30-60 seconds. Popular apps include Google Authenticator, Authy, and Microsoft Authenticator.</p>
+
+            <h4>How They Work</h4>
+            <ol>
+                <li>You scan a QR code when setting up 2FA on a website</li>
+                <li>The app generates a unique code for that service</li>
+                <li>The code changes regularly based on the current time</li>
+                <li>You enter the code along with your password to log in</li>
+            </ol>
+
+            <h4>Benefits</h4>
+            <ul>
+                <li><strong>More secure than SMS:</strong> Codes aren't sent over the network</li>
+                <li><strong>Work offline:</strong> No cellular connection needed</li>
+                <li><strong>Free:</strong> Most authenticator apps are free</li>
+                <li><strong>Widely supported:</strong> Most services support TOTP</li>
+            </ul>
+
+            <h4>Best Practices</h4>
+            <ul>
+                <li>Back up your authenticator app (if the app supports it)</li>
+                <li>Save backup codes when setting up 2FA</li>
+                <li>Keep the app updated</li>
+                <li>Consider using an app that syncs across devices</li>
+            </ul>
+
+            <h3>WebAuthn and FIDO2</h3>
+
+            <h4>What is WebAuthn?</h4>
+            <p>WebAuthn (Web Authentication) is a W3C standard that enables passwordless authentication. It's part of the FIDO2 (Fast IDentity Online) project.</p>
+
+            <h4>How It Works</h4>
+            <ul>
+                <li>Instead of a password, you register a device (security key, phone, or biometric)</li>
+                <li>The device creates a unique cryptographic key pair</li>
+                <li>Private key never leaves your device</li>
+                <li>Public key is stored on the service</li>
+                <li>To log in, your device proves it has the private key</li>
+            </ul>
+
+            <h4>Benefits</h4>
+            <ul>
+                <li><strong>Passwordless:</strong> No passwords to remember or steal</li>
+                <li><strong>Phishing-resistant:</strong> Built-in protection against phishing</li>
+                <li><strong>Privacy-preserving:</strong> No biometric data leaves your device</li>
+                <li><strong>Future-proof:</strong> Modern, widely-supported standard</li>
+            </ul>
+
+            <h3>SMS-Based 2FA</h3>
+
+            <h4>How It Works</h4>
+            <p>Services send a one-time code to your phone via SMS when you log in. You enter this code to complete authentication.</p>
+
+            <h4>Benefits</h4>
+            <ul>
+                <li>Easy to set up and use</li>
+                <li>Works on any phone with SMS</li>
+                <li>No additional apps needed</li>
+            </ul>
+
+            <h4>Security Concerns</h4>
+            <ul>
+                <li><strong>SIM swapping:</strong> Attackers can hijack your phone number</li>
+                <li><strong>Interception:</strong> SMS can be intercepted</li>
+                <li><strong>Social engineering:</strong> Attackers can trick carriers</li>
+            </ul>
+            <p><strong>Recommendation:</strong> Use SMS 2FA only if no better option is available. Authenticator apps or security keys are preferred.</p>
+
+            <h2>Choosing the Right Authentication Method</h2>
+
+            <h3>For Personal Accounts</h3>
+            <ul>
+                <li><strong>Best:</strong> Hardware security key + password</li>
+                <li><strong>Very Good:</strong> Authenticator app + password</li>
+                <li><strong>Good:</strong> Biometrics + password</li>
+                <li><strong>Adequate:</strong> SMS 2FA + password</li>
+            </ul>
+
+            <h3>For High-Security Accounts</h3>
+            <ul>
+                <li>Banking, email, password managers: Use hardware security keys</li>
+                <li>Consider multiple authentication methods (key + biometric)</li>
+                <li>Regularly review account activity</li>
+            </ul>
+
+            <h3>For Convenience vs. Security</h3>
+            <ul>
+                <li>Biometrics offer excellent convenience with good security</li>
+                <li>OAuth (social login) is convenient but creates dependencies</li>
+                <li>Passwordless methods (WebAuthn) offer both security and convenience</li>
+                <li>Always choose security over convenience for sensitive accounts</li>
+            </ul>
+
+            <h2>Emerging Authentication Technologies</h2>
+
+            <h3>Continuous Authentication</h3>
+            <p>Instead of a single login, systems continuously verify your identity through:</p>
+            <ul>
+                <li>Behavioral biometrics (typing patterns, mouse movements)</li>
+                <li>Device usage patterns</li>
+                <li>Location consistency</li>
+            </ul>
+
+            <h3>Decentralized Identity</h3>
+            <p>Blockchain-based identity systems that let you:</p>
+            <ul>
+                <li>Control your own identity data</li>
+                <li>Share only necessary information</li>
+                <li>Verify identity without revealing personal data</li>
+            </ul>
+
+            <h3>Zero-Knowledge Proofs</h3>
+            <p>Cryptographic methods that prove you know a secret without revealing it:</p>
+            <ul>
+                <li>Prove you're over 18 without revealing your birthdate</li>
+                <li>Prove you have funds without revealing your balance</li>
+                <li>Enhanced privacy while maintaining security</li>
+            </ul>
+
+            <h2>Implementing Strong Authentication</h2>
+
+            <h3>For Individuals</h3>
+            <ul>
+                <li>Enable MFA on all accounts that support it</li>
+                <li>Use an authenticator app instead of SMS when possible</li>
+                <li>Consider a hardware security key for important accounts</li>
+                <li>Review and revoke OAuth app permissions regularly</li>
+                <li>Keep backup codes for 2FA in a secure location</li>
+            </ul>
+
+            <h3>For Families</h3>
+            <ul>
+                <li>Help family members set up MFA</li>
+                <li>Use a password manager to share credentials securely</li>
+                <li>Educate about phishing and social engineering</li>
+                <li>Set up emergency access for password managers</li>
+            </ul>
+
+            <h2>Conclusion</h2>
+            <p>Authentication technology has evolved far beyond simple passwords. Modern methods offer stronger security, better user experience, and protection against the most common attacks. By understanding and using these methods—especially multi-factor authentication—you can dramatically improve your online security.</p>
+
+            <p>The key is to use multiple factors whenever possible. A password alone is no longer sufficient in today's threat landscape. Combine something you know with something you have, or add biometric verification, to create a robust defense that protects your digital identity.</p>
+
+            <p>Remember: the best authentication method is the one you'll actually use consistently. Start with enabling 2FA on your most important accounts, then gradually upgrade to stronger methods like security keys or passwordless authentication as you become more comfortable with the technology.</p>
+        </article>
+
+        <div class="article-navigation">
+            <a href="safe-browsing.html">← Previous: Safe Browsing Practices</a>
+            <a href="../index.html">Back to Home →</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-links">
+            <a href="../pages/privacy.html">Privacy Policy</a>
+            <a href="../pages/terms.html">Terms & Conditions</a>
+            <a href="../pages/contact.html">Contact</a>
+        </div>
+        <p>&copy; 2026 CyberShield. All rights reserved.</p>
+    </footer>
+</body>
+</html>
